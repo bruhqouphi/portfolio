@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/*  Portfolio — LinkedIn-inspired design tokens                        */
+/* ------------------------------------------------------------------ */
+
+@theme {
+  /* LinkedIn blue + states */
+  --color-brand: #0a66c2;
+  --color-brand-hover: #004182;
+  --color-brand-soft: #e8f0fe;
+
+  /* Surfaces */
+  --color-canvas: #f4f2ee; /* warm light-gray page background */
+  --color-card: #ffffff;
+  --color-hairline: #e0dfdc; /* card borders */
+
+  /* Text */
+  --color-ink: rgba(0, 0, 0, 0.9);
+  --color-ink-soft: rgba(0, 0, 0, 0.6);
+  --color-ink-faint: rgba(0, 0, 0, 0.45);
+
+  /* Accents */
+  --color-success: #057642; /* "open to work" green */
+  --color-amber: #915907; /* premium-style gold text */
+
+  --font-sans: "Inter", -apple-system, "Segoe UI", Roboto, system-ui, sans-serif;
+
+  --radius-card: 0.625rem; /* ~10px LinkedIn card radius */
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* LinkedIn-style card */
+.card {
+  background: var(--color-card);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-card);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
